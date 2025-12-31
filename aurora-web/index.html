@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aurora - Premium AI-Powered Meditation & Mindfulness Web Application">
+    <meta name="keywords" content="meditation, mindfulness, aurora, calm, serenity, wellness">
+    <title>Aurora - AI-Powered Meditation</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ============================================ -->
+    <!-- AI INTRO SCREEN (First Screen - Mandatory) -->
+    <!-- ============================================ -->
+    <div id="intro-screen" class="intro-screen active">
+        <div class="intro-background">
+            <div class="aurora-gradient"></div>
+            <div class="particles-container" id="intro-particles"></div>
+        </div>
+
+        <div class="intro-content">
+            <!-- Aurora Logo -->
+            <div class="aurora-logo">
+                <div class="logo-circle">
+                    <div class="logo-wave wave-1"></div>
+                    <div class="logo-wave wave-2"></div>
+                    <div class="logo-wave wave-3"></div>
+                    <div class="logo-center"></div>
+                </div>
+                <h1 class="logo-text">Aurora</h1>
+                <p class="logo-tagline">AI-Powered Meditation</p>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div class="loading-container">
+                <div class="breathing-loader">
+                    <div class="loader-ring"></div>
+                    <div class="loader-ring"></div>
+                    <div class="loader-ring"></div>
+                </div>
+                <p class="loading-text" id="loading-text">Calming your mind...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- AUTHENTICATION SCREEN -->
+    <!-- ============================================ -->
+    <div id="auth-screen" class="auth-screen">
+        <div class="auth-background">
+            <div class="aurora-gradient"></div>
+            <div class="particles-container" id="auth-particles"></div>
+        </div>
+
+        <div class="auth-container">
+            <div class="auth-card glassmorphism">
+                <!-- Logo Header -->
+                <div class="auth-header">
+                    <div class="small-logo">
+                        <div class="logo-icon"></div>
+                    </div>
+                    <h2 class="auth-title">Welcome to Aurora</h2>
+                    <p class="auth-subtitle">Your journey to inner peace begins here</p>
+                </div>
+
+                <!-- Tab Navigation -->
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Login</button>
+                    <button class="auth-tab" data-tab="signup">Sign Up</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form active">
+                    <!-- Gmail Sign-In Button -->
+                    <button type="button" class="gmail-btn" id="gmail-login-btn">
+                        <i class="fab fa-google"></i>
+                        <span>Continue with Gmail</span>
+                    </button>
+
+                    <div class="divider">
+                        <span>or</span>
+                    </div>
+
+                    <!-- Email Input -->
+                    <div class="input-group">
+                        <label for="login-email">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="login-email" placeholder="your@gmail.com" required>
+                            <i class="fas fa-check-circle validation-icon" id="login-email-valid"></i>
+                        </div>
+                        <span class="error-message" id="login-email-error"></span>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="input-group">
+                        <label for="login-password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="login-password" placeholder="Enter your password" required>
+                            <i class="fas fa-eye toggle-password" data-target="login-password"></i>
+                        </div>
+                        <span class="error-message" id="login-password-error"></span>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="login-submit">
+                        <span>Login to Aurora</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <!-- Sign Up Form -->
+                <form id="signup-form" class="auth-form">
+                    <!-- Gmail Sign-In Button -->
+                    <button type="button" class="gmail-btn" id="gmail-signup-btn">
+                        <i class="fab fa-google"></i>
+                        <span>Sign up with Gmail</span>
+                    </button>
+
+                    <div class="divider">
+                        <span>or</span>
+                    </div>
+
+                    <!-- Email Input -->
+                    <div class="input-group">
+                        <label for="signup-email">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="signup-email" placeholder="your@gmail.com" required>
+                            <i class="fas fa-check-circle validation-icon" id="signup-email-valid"></i>
+                        </div>
+                        <span class="error-message" id="signup-email-error"></span>
+                    </div>
+
+                    <!-- Username Input -->
+                    <div class="input-group">
+                        <label for="signup-username">Username</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" id="signup-username" placeholder="username" required>
+                            <i class="fas fa-check-circle validation-icon" id="signup-username-valid"></i>
+                        </div>
+                        <span class="helper-text">Only lowercase letters (a-z). No spaces, numbers, or symbols.</span>
+                        <span class="error-message" id="signup-username-error"></span>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="input-group">
+                        <label for="signup-password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="signup-password" placeholder="Create a strong password" required>
+                            <i class="fas fa-eye toggle-password" data-target="signup-password"></i>
+                        </div>
+                        <span class="helper-text">8-58 characters, 1 uppercase, 1 number, 1 special character</span>
+                        <span class="error-message" id="signup-password-error"></span>
+
+                        <!-- Password Strength Indicator -->
+                        <div class="password-strength" id="password-strength">
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="strength-fill"></div>
+                            </div>
+                            <span class="strength-text" id="strength-text">Password strength</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="signup-submit" disabled>
+                        <span>Create Account</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MAIN DASHBOARD -->
+    <!-- ============================================ -->
+    <div id="dashboard-screen" class="dashboard-screen">
+        <!-- Navigation -->
+        <nav class="navbar glassmorphism">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <div class="nav-logo-icon"></div>
+                    <span>Aurora</span>
+                </div>
+
+                <div class="nav-menu">
+                    <a href="#" class="nav-link active" data-section="home">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="#" class="nav-link" data-section="meditate">
+                        <i class="fas fa-spa"></i>
+                        <span>Meditate</span>
+                    </a>
+                    <a href="#" class="nav-link" data-section="rewards">
+                        <i class="fas fa-gift"></i>
+                        <span>Rewards</span>
+                    </a>
+                    <a href="#" class="nav-link" data-section="profile">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                    <a href="#" class="nav-link" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+
+                <div class="nav-user">
+                    <div class="user-credits">
+                        <i class="fas fa-star"></i>
+                        <span id="user-credits">0</span>
+                    </div>
+                    <div class="user-avatar" id="nav-avatar">
+                        <span>🧘</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Dashboard Background -->
+        <div class="dashboard-background">
+            <div class="aurora-gradient"></div>
+            <div class="particles-container" id="dashboard-particles"></div>
+        </div>
+
+        <!-- Dashboard Content -->
+        <main class="dashboard-content">
+            <!-- Home Section -->
+            <section id="home-section" class="content-section active">
+                <div class="welcome-header">
+                    <h1 class="welcome-title">Welcome back, <span id="user-name">Seeker</span></h1>
+                    <p class="welcome-subtitle">Continue your journey to inner peace</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card glassmorphism">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="streak-count">0</h3>
+                            <p>Day Streak</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card glassmorphism">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-minutes">0</h3>
+                            <p>Minutes</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card glassmorphism">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-sessions">0</h3>
+                            <p>Sessions</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card glassmorphism">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="badges-earned">0</h3>
+                            <p>Badges</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h2 class="section-title">Quick Start</h2>
+                    <div class="meditation-cards">
+                        <div class="meditation-card glassmorphism" data-duration="5">
+                            <div class="meditation-icon">🌅</div>
+                            <h3>Morning Calm</h3>
+                            <p>5 minutes</p>
+                            <button class="start-btn">Start</button>
+                        </div>
+
+                        <div class="meditation-card glassmorphism" data-duration="10">
+                            <div class="meditation-icon">🌊</div>
+                            <h3>Ocean Waves</h3>
+                            <p>10 minutes</p>
+                            <button class="start-btn">Start</button>
+                        </div>
+
+                        <div class="meditation-card glassmorphism" data-duration="15">
+                            <div class="meditation-icon">🌙</div>
+                            <h3>Night Peace</h3>
+                            <p>15 minutes</p>
+                            <button class="start-btn">Start</button>
+                        </div>
+
+                        <div class="meditation-card glassmorphism" data-duration="20">
+                            <div class="meditation-icon">⭐</div>
+                            <h3>Deep Focus</h3>
+                            <p>20 minutes</p>
+                            <button class="start-btn">Start</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Meditate Section -->
+            <section id="meditate-section" class="content-section">
+                <h2 class="section-title">Meditation Sessions</h2>
+                <div class="meditation-categories">
+                    <div class="category-card glassmorphism">
+                        <div class="category-header">
+                            <div class="category-icon">🧘</div>
+                            <h3>Mindfulness</h3>
+                        </div>
+                        <p>Focus on the present moment</p>
+                        <div class="session-list">
+                            <div class="session-item" data-duration="5">
+                                <span>Breathing Basics</span>
+                                <span class="session-duration">5 min</span>
+                            </div>
+                            <div class="session-item" data-duration="10">
+                                <span>Body Scan</span>
+                                <span class="session-duration">10 min</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="category-card glassmorphism">
+                        <div class="category-header">
+                            <div class="category-icon">😌</div>
+                            <h3>Relaxation</h3>
+                        </div>
+                        <p>Release tension and stress</p>
+                        <div class="session-list">
+                            <div class="session-item" data-duration="10">
+                                <span>Progressive Relaxation</span>
+                                <span class="session-duration">10 min</span>
+                            </div>
+                            <div class="session-item" data-duration="15">
+                                <span>Stress Relief</span>
+                                <span class="session-duration">15 min</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="category-card glassmorphism">
+                        <div class="category-header">
+                            <div class="category-icon">😴</div>
+                            <h3>Sleep</h3>
+                        </div>
+                        <p>Prepare for restful sleep</p>
+                        <div class="session-list">
+                            <div class="session-item" data-duration="15">
+                                <span>Sleep Preparation</span>
+                                <span class="session-duration">15 min</span>
+                            </div>
+                            <div class="session-item" data-duration="20">
+                                <span>Deep Sleep</span>
+                                <span class="session-duration">20 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rewards Section -->
+            <section id="rewards-section" class="content-section">
+                <h2 class="section-title">Your Rewards</h2>
+                <div class="rewards-container">
+                    <div class="reward-card glassmorphism">
+                        <h3>🎵 Music Collection</h3>
+                        <div class="reward-items" id="music-rewards">
+                            <div class="reward-item locked">
+                                <span>Ocean Sounds</span>
+                                <i class="fas fa-lock"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reward-card glassmorphism">
+                        <h3>🌿 Themes</h3>
+                        <div class="reward-items" id="theme-rewards">
+                            <div class="reward-item unlocked">
+                                <span>Aurora Default</span>
+                                <i class="fas fa-check"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reward-card glassmorphism">
+                        <h3>👤 Avatar Items</h3>
+                        <div class="reward-items" id="avatar-rewards">
+                            <div class="reward-item unlocked">
+                                <span>Default Avatar</span>
+                                <i class="fas fa-check"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile-section" class="content-section">
+                <h2 class="section-title">Your Profile</h2>
+                <div class="profile-container">
+                    <div class="profile-card glassmorphism">
+                        <div class="profile-avatar-large" id="profile-avatar">
+                            <span>🧘</span>
+                        </div>
+                        <h3 id="profile-name">Seeker</h3>
+                        <p id="profile-email">user@aurora.com</p>
+
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <strong id="profile-streak">0</strong>
+                                <span>Day Streak</span>
+                            </div>
+                            <div class="profile-stat">
+                                <strong id="profile-credits">0</strong>
+                                <span>Credits</span>
+                            </div>
+                            <div class="profile-stat">
+                                <strong id="profile-level">1</strong>
+                                <span>Level</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="avatar-selection glassmorphism">
+                        <h3>Choose Your Avatar</h3>
+                        <div class="avatar-grid" id="avatar-grid">
+                            <div class="avatar-option active" data-avatar="🧘">🧘</div>
+                            <div class="avatar-option" data-avatar="🧘‍♀️">🧘‍♀️</div>
+                            <div class="avatar-option" data-avatar="🧘‍♂️">🧘‍♂️</div>
+                            <div class="avatar-option" data-avatar="🌸">🌸</div>
+                            <div class="avatar-option" data-avatar="🌺">🌺</div>
+                            <div class="avatar-option" data-avatar="🌿">🌿</div>
+                            <div class="avatar-option" data-avatar="🍃">🍃</div>
+                            <div class="avatar-option" data-avatar="☮️">☮️</div>
+                            <div class="avatar-option" data-avatar="🕉️">🕉️</div>
+                            <div class="avatar-option" data-avatar="☯️">☯️</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings-section" class="content-section">
+                <h2 class="section-title">Settings</h2>
+                <div class="settings-container">
+                    <div class="settings-card glassmorphism">
+                        <h3>🎨 Appearance</h3>
+                        <div class="setting-item">
+                            <label>Theme</label>
+                            <select id="theme-select">
+                                <option value="aurora">Aurora Dark (Default)</option>
+                                <option value="soft-sky">☁️ Soft Sky</option>
+                                <option value="morning-mist">🌫️ Morning Mist</option>
+                                <option value="calm-lavender">💜 Calm Lavender</option>
+                                <option value="mint-breeze">🌿 Mint Breeze</option>
+                                <option value="peach-glow">🍑 Peach Glow</option>
+                                <option value="sand-serenity">🏖️ Sand Serenity</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-card glassmorphism">
+                        <h3>🎵 Audio</h3>
+                        <div class="setting-item">
+                            <label>Background Music</label>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="bg-music-toggle" checked>
+                                <span class="toggle-slider"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card glassmorphism">
+                        <h3>💬 Quotes</h3>
+                        <div class="setting-item">
+                            <label>Daily Quote</label>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="daily-quote-toggle" checked>
+                                <span class="toggle-slider"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card glassmorphism">
+                        <h3>🔔 Notifications</h3>
+                        <div class="setting-item">
+                            <label>Meditation Reminders</label>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="notifications-toggle">
+                                <span class="toggle-slider"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card glassmorphism">
+                        <h3>👤 Account</h3>
+                        <button class="logout-btn" id="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MODALS & POPUPS -->
+    <!-- ============================================ -->
+
+    <!-- Daily Quote Modal -->
+    <div id="quote-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content glassmorphism quote-modal">
+            <button class="modal-close" id="close-quote">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="quote-icon">✨</div>
+            <blockquote id="quote-text" class="quote-text">
+                "Peace comes from within. Do not seek it without."
+            </blockquote>
+            <p id="quote-author" class="quote-author">— Buddha</p>
+        </div>
+    </div>
+
+    <!-- Daily Reward Modal -->
+    <div id="reward-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content glassmorphism reward-modal">
+            <button class="modal-close" id="close-reward">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="reward-celebration">
+                <div class="celebration-icon">🎉</div>
+                <h2>Day <span id="reward-day">1</span> Login Reward!</h2>
+                <p class="reward-subtitle">You've earned:</p>
+                <div class="reward-earned" id="reward-earned">
+                    <div class="reward-item-earned">
+                        <i class="fas fa-star"></i>
+                        <span>+10 Serenity Credits</span>
+                    </div>
+                </div>
+                <div class="streak-tracker">
+                    <div class="streak-days" id="streak-days">
+                        <div class="streak-day active">1</div>
+                        <div class="streak-day">2</div>
+                        <div class="streak-day">3</div>
+                        <div class="streak-day">4</div>
+                        <div class="streak-day">5</div>
+                        <div class="streak-day">6</div>
+                        <div class="streak-day">7</div>
+                    </div>
+                </div>
+                <button class="claim-btn" id="claim-reward">Claim Reward</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Popup -->
+    <div id="error-popup" class="popup">
+        <div class="popup-content glassmorphism error-popup">
+            <i class="fas fa-exclamation-circle popup-icon"></i>
+            <p id="error-message">An error occurred</p>
+        </div>
+    </div>
+
+    <!-- Success Popup -->
+    <div id="success-popup" class="popup">
+        <div class="popup-content glassmorphism success-popup">
+            <i class="fas fa-check-circle popup-icon"></i>
+            <p id="success-message">Success!</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
