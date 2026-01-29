@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
 
 # dependencies
@@ -39,3 +40,18 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+=======
+node_modules
+.expo
+.expo-shared
+dist
+build
+.DS_Store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env
+backend/node_modules
+frontend/node_modules
+
+>>>>>>> 23f0b4d423ba139e546fb716a785dc70956f7198

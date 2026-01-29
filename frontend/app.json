@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "MeditationApp",
+    "slug": "meditation-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": null,
+    "scheme": "meditationapp",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": null,
+      "resizeMode": "contain",
+      "backgroundColor": "#0f1b2d"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "This meditation research app uses your camera ONLY to detect stillness during meditation. No photos or videos are saved. All processing happens on your device.",
+        "NSMicrophoneUsageDescription": "Optional: Used only for ambient sound detection during meditation sessions."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": null,
+        "backgroundColor": "#0f1b2d"
+      },
+      "package": "com.meditation.app",
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.CAMERA",
+        "android.permission.DETECT_SCREEN_CAPTURE"
+      ]
+    },
+    "web": {
+      "favicon": null
+    }
+  }
+}
