@@ -44,7 +44,22 @@
       "expo-font",
       "expo-web-browser",
       "expo-video",
-      "expo-audio"
+      "expo-audio",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Aurora Calm to access your camera for motion detection and scanning QR codes.",
+          "microphonePermission": "Allow Aurora Calm to access your microphone for audio recording."
+        }
+      ],
+      [
+        "@stripe/stripe-react-native",
+        {
+          "merchantIdentifier": "merchant.com.auroracalm.app",
+          "enableGooglePay": true
+        }
+      ],
+      "expo-asset"
     ],
     "extra": {
       "eas": {
